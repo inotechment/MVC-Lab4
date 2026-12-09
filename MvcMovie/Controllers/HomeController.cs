@@ -7,14 +7,16 @@ namespace MvcMovie.Controllers;
 
 public class HomeController : Controller
 {
-    public string Index()
+    public IActionResult Index()
     {
-        return "This is my default action...";
+        return View();
     }
-    public string Welcome(string? name, int id = 1)
+
+    public IActionResult Welcome(string? name, int numTimes = 1)
     {
-        return HtmlEncoder.Default.Encode(
-        $"Hello {name}, ID: {id}");
+        ViewData["Message"] = "Hello " + name;
+        ViewData["NumTimes"] = numTimes;
+        return View();
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
